@@ -321,6 +321,7 @@ app.MapPost("/api/external/call", async (ExternalApiRequest request, IHttpClient
 
         // Error 1: URI manipulation without validation
         logger.LogInformation("Processing endpoint URL...");
+        if (!Uri.IsWellFormedUriString(request.Endpoint, UriKind.Absolute)) throw new UriFormatException("Invalid Endpoint Format");
         var uri = new Uri(request.Endpoint); // UriFormatException if Endpoint is invalid or null
         var host = uri.Host.ToLowerInvariant(); // NullReferenceException if Host is null
         var pathSegments = uri.AbsolutePath.Split('/'); // Will split path
