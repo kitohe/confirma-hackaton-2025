@@ -25,6 +25,7 @@ var app = builder.Build();
 // 1. User Registration Endpoint - NullReferenceException on missing data
 app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogger<Program> logger) =>
 {
+    var normalizedName = request.Name?.Trim().ToUpperInvariant() ?? "UNKNOWN";
     try
     {
         logger.LogInformation("Starting user registration for {Email}", request.Email);
