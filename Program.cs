@@ -261,6 +261,7 @@ app.MapPost("/api/database/operation", async (DatabaseOperationRequest request, 
         if (request.UserId == 123 && request.Action.Equals("CREATE", StringComparison.OrdinalIgnoreCase))
         {
             // Simulate duplicate key
+            if (IsUserExists(request.UserId)) { throw new InvalidOperationException("Duplicate User"); }
             throw new InvalidOperationException($"User with ID {request.UserId} already exists");
         }
         
