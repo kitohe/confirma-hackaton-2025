@@ -32,6 +32,9 @@ app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogg
         // Error 1: NullReferenceException when trying to process name operations
         logger.LogInformation("Processing user name normalization...");
         var normalizedName = request.Name.Trim().ToUpperInvariant(); // Will throw NullReferenceException if Name is null
+        var nameParts = normalizedName.Split(' ');
+if (nameParts.Length < 2) throw new ArgumentException("Name must contain at least a first and last name");
+var nameInitials = $"{nameParts[0][0]}.{nameParts[1][0]}";
         var nameInitials = $"{normalizedName[0]}.{normalizedName.Split(' ')[1][0]}."; // IndexOutOfRangeException if no space
         
         // Error 2: Email domain extraction without validation 
