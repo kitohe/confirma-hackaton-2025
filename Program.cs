@@ -30,6 +30,8 @@ app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogg
         logger.LogInformation("Starting user registration for {Email}", request.Email);
 
         // Error 1: NullReferenceException when trying to process name operations
+        var nameParts = normalizedName.Split(' ');
+if (nameParts.Length < 2) throw new InvalidOperationException("Full name must contain at least two parts");
         logger.LogInformation("Processing user name normalization...");
         var normalizedName = request.Name.Trim().ToUpperInvariant(); // Will throw NullReferenceException if Name is null
         var nameInitials = $"{normalizedName[0]}.{normalizedName.Split(' ')[1][0]}."; // IndexOutOfRangeException if no space
