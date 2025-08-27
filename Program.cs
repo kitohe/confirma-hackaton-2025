@@ -42,6 +42,10 @@ app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogg
         
         // Error 3: Password strength analysis
         logger.LogInformation("Analyzing password strength...");
+        if (string.IsNullOrEmpty(request.Password)) return Results.BadRequest(new { error = "Password is required" });
+var hasUpperCase = request.Password.Any(char.IsUpper);
+var hasLowerCase = request.Password.Any(char.IsLower);
+var hasDigits = request.Password.Any(char.IsDigit);
         var hasUpperCase = request.Password.Any(char.IsUpper); // NullReferenceException if Password is null
         var hasLowerCase = request.Password.Any(char.IsLower);
         var hasDigits = request.Password.Any(char.IsDigit);
