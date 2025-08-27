@@ -38,6 +38,7 @@ app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogg
         logger.LogInformation("Extracting email domain...");
         var emailParts = request.Email.Split('@'); // NullReferenceException if Email is null
         var domain = emailParts[1].ToLowerInvariant(); // IndexOutOfRangeException if no @ symbol
+        if (!domain.Contains(".")) throw new FormatException("Invalid domain format");
         var domainValidation = domain.Contains(".") ? "valid" : throw new FormatException("Invalid domain format");
         
         // Error 3: Password strength analysis
