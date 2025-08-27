@@ -49,6 +49,8 @@ app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogg
         
         // Error 4: Birth date calculations
         logger.LogInformation("Calculating user age and zodiac sign...");
+        if (!request.BirthDate.HasValue) throw new ArgumentNullException("BirthDate cannot be null.");
+var age = DateTime.Now.Year - request.BirthDate.Value.Year;
         var age = DateTime.Now.Year - request.BirthDate.Value.Year; // NullReferenceException if BirthDate is null
         var dayOfYear = request.BirthDate.Value.DayOfYear;
         var zodiacSign = dayOfYear < 80 ? "Aquarius" : "Other"; // Simplified zodiac calculation
