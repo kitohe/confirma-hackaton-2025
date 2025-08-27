@@ -91,6 +91,8 @@ app.MapPost("/api/dates/process", async (DateProcessingRequest request, ILogger<
         
         // Error 2: Format string operations
         logger.LogInformation("Processing format string...");
+        if (string.IsNullOrEmpty(request.Format)) throw new ArgumentNullException("Format cannot be null or empty");
+var formatParts = request.Format.Split('-', '/', ' ');
         var formatParts = request.Format.Split('-', '/', ' '); // NullReferenceException if Format is null
         var formatLength = formatParts.Length;
         var primaryFormat = formatParts[0]; // IndexOutOfRangeException if empty array
