@@ -36,6 +36,10 @@ app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogg
         
         // Error 2: Email domain extraction without validation 
         logger.LogInformation("Extracting email domain...");
+        if (string.IsNullOrWhiteSpace(request.Email)) return Results.BadRequest(new { error = "Email is required" });
+var emailParts = request.Email.Split('@');
+if (emailParts.Length < 2 || string.IsNullOrWhiteSpace(emailParts[1])) return Results.BadRequest(new { error = "Invalid email format" });
+var domain = emailParts[1].ToLowerInvariant();
         var emailParts = request.Email.Split('@'); // NullReferenceException if Email is null
         var domain = emailParts[1].ToLowerInvariant(); // IndexOutOfRangeException if no @ symbol
         var domainValidation = domain.Contains(".") ? "valid" : throw new FormatException("Invalid domain format");
