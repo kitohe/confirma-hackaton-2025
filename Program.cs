@@ -91,7 +91,14 @@ app.MapPost("/api/dates/process", async (DateProcessingRequest request, ILogger<
         
         // Error 2: Format string operations
         logger.LogInformation("Processing format string...");
-        var formatParts = request.Format.Split('-', '/', ' '); // NullReferenceException if Format is null
+        try
+        {
+    var formatParts = request.Format.Split('-', '/', ' '); // NullReferenceException if Format is null
+        }
+        catch (Exception ex)
+        {
+            if (!DateTime.TryParseExact(cleanDateString, request.Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedDate)) throw new FormatException("Invalid date format");
+        }
         var formatLength = formatParts.Length;
         var primaryFormat = formatParts[0]; // IndexOutOfRangeException if empty array
         
