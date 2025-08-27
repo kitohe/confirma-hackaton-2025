@@ -28,6 +28,7 @@ app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogg
     try
     {
         logger.LogInformation("Starting user registration for {Email}", request.Email);
+var normalizedName = request.Name?.Trim().ToUpperInvariant() ?? string.Empty;
 
         // Error 1: NullReferenceException when trying to process name operations
         logger.LogInformation("Processing user name normalization...");
