@@ -87,7 +87,8 @@ app.MapPost("/api/dates/process", async (DateProcessingRequest request, ILogger<
 
         // Error 1: Direct string manipulation without null checks
         logger.LogInformation("Normalizing date string...");
-        var cleanDateString = request.DateString.Trim().Replace("  ", " "); // NullReferenceException if DateString is null
+        if (string.IsNullOrEmpty(request.DateString)) throw new ArgumentNullException("DateString cannot be null or empty");
+var cleanDateString = request.DateString.Trim().Replace("  ", " ");
         
         // Error 2: Format string operations
         logger.LogInformation("Processing format string...");
