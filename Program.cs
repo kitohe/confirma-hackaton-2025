@@ -44,6 +44,10 @@ app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogg
         logger.LogInformation("Analyzing password strength...");
         var hasUpperCase = request.Password.Any(char.IsUpper); // NullReferenceException if Password is null
         var hasLowerCase = request.Password.Any(char.IsLower);
+        if (!request.BirthDate.HasValue) {
+          throw new ArgumentNullException("BirthDate cannot be null");
+        }
+        var age = DateTime.Now.Year - request.BirthDate.Value.Year;
         var hasDigits = request.Password.Any(char.IsDigit);
         var strengthScore = (hasUpperCase ? 1 : 0) + (hasLowerCase ? 1 : 0) + (hasDigits ? 1 : 0);
         
