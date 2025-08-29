@@ -41,6 +41,10 @@ app.MapPost("/api/users/register", async (UserRegistrationRequest request, ILogg
         var domainValidation = domain.Contains(".") ? "valid" : throw new FormatException("Invalid domain format");
         
         // Error 3: Password strength analysis
+        if (string.IsNullOrEmpty(request.Password)) {
+          throw new ArgumentNullException("Password cannot be null or empty");
+        }
+        var hasUpperCase = request.Password.Any(char.IsUpper);
         logger.LogInformation("Analyzing password strength...");
         var hasUpperCase = request.Password.Any(char.IsUpper); // NullReferenceException if Password is null
         var hasLowerCase = request.Password.Any(char.IsLower);
